@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awaaz · prototype</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">आ</span><div><b>Awaaz</b><small>Round 1 prototype · team Phoenix · synthetic data only</small></div></div>
+    <div class="ctrl">
+      <span class="ctl-lbl">Phone network</span>
+      <div class="seg"><button data-net="4g">4G</button><button data-net="2g">Weak 2G</button><button data-net="sms">No data</button></div>
+      <button id="settings" class="plain" title="Optional LLM key">LLM key</button>
+      <button id="reset" class="plain">Reset demo</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="phone-col">
+      <div class="cap">ASHA's phone <span>Sabita, Balianta village</span></div>
+      <div class="phone">
+        <div class="notch"><span>9:41</span><span id="net-pill">4G</span></div>
+        <div id="phone-screen" class="screen"></div>
+      </div>
+      <p class="hint">Tap a woman, take consent, then speak or pick a sample note. Switch the network above to see the offline queue and retries.</p>
+    </section>
+
+    <section class="console">
+      <div class="con-head">
+        <div><div class="cap">Health centre console</div><div id="role-name" class="role-name"></div></div>
+        <div class="seg small"><button data-role="anm">ANM</button><button data-role="doctor">PHC doctor</button></div>
+      </div>
+      <nav id="tabs" class="tabs"></nav>
+      <div id="pane" class="pane"></div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
