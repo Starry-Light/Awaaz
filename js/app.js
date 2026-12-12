@@ -359,8 +359,7 @@
       h += `<div class="ph-body"><div class="who"><div class="av big">${esc(w.first[0])}</div><b>${esc(w.nameHi)}</b><span>${ORD(w.month)} महीना</span></div>
         <button class="play" data-act="play-consent">▶&nbsp; संदेश सुनाएं <small>Play consent message</small></button>
         <p class="consent-text">${esc(consentText(w))}</p>
-        <div class="two"><button class="big-btn yes" data-act="consent-yes">हाँ<small>She agrees</small></button><button class="big-btn no" data-act="consent-no">नहीं<small>She says no</small></button></div>
-        <p class="fine">Her answer is saved with the time. She can withdraw later through the ASHA or the helpline.</p></div>`;
+        <div class="two"><button class="big-btn yes" data-act="consent-yes">हाँ<small>She agrees</small></button><button class="big-btn no" data-act="consent-no">नहीं<small>She says no</small></button></div></div>`;
     } else if (sc === 'record') {
       const w = W(S.cur.womanId); const c = S.cur;
       h += phoneHeader(esc(w.nameHi), true);
@@ -380,12 +379,11 @@
       const done = k => (k === 'upload' ? !!r : r && r.stages.some(s => s.key === k && s.done));
       const active = k => (k === 'upload' ? !r : r && r.stage === k && !done(k));
       h += `<div class="ph-body"><div class="pipe">${stages.map(([k, l]) => `<div class="ps ${done(k) ? 'done' : active(k) ? 'act' : ''}"><span class="b"></span>${l}${k === 'upload' && q ? ` <small>attempt ${q.attempts || 1}</small>` : ''}</div>`).join('')}</div>
-        <p class="fine">You can leave this screen. The note is safe on the phone until the server confirms it.</p>
         <button class="ghost" data-act="home">Go back to list</button></div>`;
     } else if (sc === 'pick') {
       const r = S.notes[S.checking]; const a = W(r.womanId), b = W(r.otherWoman);
       h += phoneHeader('यह किसका नोट है?', true);
-      h += `<div class="ph-body"><p class="q">नोट में <b>${esc(b.nameHi)}</b> का नाम है, पर आपने <b>${esc(a.nameHi)}</b> चुना था।</p><p class="fine">The note mentions ${esc(b.name)}, but it was saved under ${esc(a.name)}. Nothing is merged until you choose.</p>
+      h += `<div class="ph-body"><p class="q">नोट में <b>${esc(b.nameHi)}</b> का नाम है, पर आपने <b>${esc(a.nameHi)}</b> चुना था।</p><p class="fine">The note mentions ${esc(b.name)}, but it was saved under ${esc(a.name)}.</p>
         <div class="pick">${[a, b].map(w => `<button class="woman" data-act="pick" data-id="${w.id}"><div class="av">${esc(w.first[0])}</div><div class="wi"><b>${esc(w.nameHi)}</b><span>${ORD(w.month)} महीना · पति ${esc(w.husband)}</span></div></button>`).join('')}</div></div>`;
     } else if (sc === 'followup') {
       const r = S.notes[S.checking]; const m = r.decision.missing[0];
@@ -446,7 +444,7 @@
 
     if (S.tab === 'review' || S.tab === 'doctor') {
       const list = S.tab === 'review' ? review : docq;
-      if (!list.length) h += `<div class="empty">${S.tab === 'review' ? 'Nothing to review. Records the agent is unsure about, and anything with a danger sign, land here.' : 'No referrals waiting. The ANM sends cases here when a rule says referral.'}</div>`;
+      if (!list.length) h += `<div class="empty">${S.tab === 'review' ? 'Nothing to review right now.' : 'No referrals waiting.'}</div>`;
       else {
         const sel = list.find(r => r.id === S.sel) || list[0]; S.sel = sel.id;
         h += `<div class="split"><div class="qlist">${list.map(r => { const w = W(r.womanId); return `<button class="qi ${r.id === sel.id ? 'on' : ''}" data-sel="${r.id}">
@@ -456,17 +454,17 @@
     } else if (S.tab === 'alerts') {
       h += S.alerts.length ? S.alerts.map(a => `<div class="alert ${a.ack ? 'ack' : ''}"><div class="ah"><b>${hhmm(a.t)}</b><span>${esc(a.via)}</span></div><code>${esc(a.text)}</code>
         ${a.ack ? `<div class="fine">Called back · logged</div>` : `<button class="btn" data-ack="${a.id}">I've called the ASHA</button>`}</div>`).join('')
-        : `<div class="empty">No SMS alerts. When an ASHA taps a danger sign, it reaches here by SMS even with no mobile data.</div>`;
+        : `<div class="empty">No SMS alerts yet.</div>`;
     } else if (S.tab === 'records') {
       h += `<table class="tbl"><thead><tr><th>Woman</th><th>Month</th><th>ID used</th><th>Consent</th><th>Visits</th><th></th></tr></thead><tbody>`;
       h += SEED.women.map(w => { const n = notes.filter(r => r.womanId === w.id).length; const c = S.consent[w.id];
         return `<tr><td><b>${esc(w.name)}</b><br><small>w/o ${esc(w.husband)}</small></td><td>${w.month}</td><td><small>${w.abha ? 'ABHA ' + esc(w.abha) : esc(w.rch) + '<br>(no ABHA yet)'}</small></td>
           <td>${c === 'yes' ? '<span class="chip c-ok">given</span>' : c === 'no' ? '<span class="chip c-rev">declined</span>' : c === 'withdrawn' ? '<span class="chip c-bad">withdrawn</span>' : '<span class="chip">not asked</span>'}</td>
           <td>${n}</td><td>${c === 'yes' ? `<button class="link" data-withdraw="${w.id}">Withdraw consent</button>` : ''}</td></tr>`; }).join('');
-      h += `</tbody></table><p class="fine pad">The ANM sees only her sub-centre. GPS and contacts are never collected. Audio is deleted 30 days after a record is checked.</p>`;
+      h += `</tbody></table>`;
     } else if (S.tab === 'govt') {
       h += S.govt.length ? S.govt.map(g => `<details class="gov"><summary><b>${esc(g.woman)}</b> → ${esc(g.target)}<span>${hhmm(g.t)}</span></summary><pre>${esc(JSON.stringify(g.bundle, null, 2))}</pre></details>`).join('')
-        : `<div class="empty">Nothing sent yet. Only confirmed or approved records are pushed, as FHIR-style bundles, to mock ABHA / state RCH endpoints.</div>`;
+        : `<div class="empty">Nothing sent yet.</div>`;
     } else if (S.tab === 'audit') {
       h += `<table class="tbl audit"><thead><tr><th>Time</th><th>Who</th><th>What</th><th>Note</th></tr></thead><tbody>${S.audit.map(a => `<tr><td>${hhmm(a.t)}</td><td>${esc(a.who)}</td><td>${esc(a.what)}</td><td><small>${esc(a.noteId)}</small></td></tr>`).join('')}</tbody></table>`;
     }
@@ -495,15 +493,14 @@
         <div class="lbl">Why it's here</div>${d.flags.map(x => `<div class="flag ${x.level === 'refer' ? 'bad' : 'warn'}"><code>${x.code}</code> ${esc(x.text)}</div>`).join('') || '<div class="fine">Low confidence on a field</div>'}
         <div class="acts">${S.tab === 'doctor'
           ? `<button class="btn primary" data-doc="${r.id}" data-ok="1">Approve referral, book teleconsult</button><button class="btn" data-doc="${r.id}" data-ok="0">Not needed, recheck in a week</button>`
-          : `<button class="btn primary" data-approve="${r.id}">${d.refer ? 'Checked. Send to doctor' : 'Approve and save'}</button>`}</div>
-        <p class="fine">${S.tab === 'doctor' ? 'Nothing is referred without your approval.' : 'Nothing is saved to government systems until a person approves it.'}</p></div></div>`;
+          : `<button class="btn primary" data-approve="${r.id}">${d.refer ? 'Checked. Send to doctor' : 'Approve and save'}</button>`}</div></div></div>`;
   }
 
   function renderTop() {
     document.querySelectorAll('[data-net]').forEach(b => b.classList.toggle('on', b.dataset.net === S.net));
     document.querySelectorAll('[data-role]').forEach(b => b.classList.toggle('on', b.dataset.role === S.role));
   }
-  function renderAll() { renderPhone(); renderConsole(); renderTop(); }
+  function renderAll() { renderPhone(); renderConsole(); renderTop(); document.dispatchEvent(new Event('aw:render')); }
 
   // ---------- events ----------
   document.addEventListener('click', e => {
@@ -554,5 +551,6 @@
   window.addEventListener('online', () => pump());
   speechSynthesis?.getVoices();
 
+  window.AW = { get S() { return S; }, renderAll, W, reset() { localStorage.removeItem(KEY); S = fresh(); renderAll(); } };
   renderAll(); pump();
 })();

@@ -27,6 +27,9 @@ node tests/engine.test.js
 
 ## What you can try
 
+The page opens with a guided tour that walks you through all of this step by step. You can restart it with **Guided tour** in the top bar.
+
+
 1. **Normal visit.** Tap Sunita, play the consent message, tap हाँ (she agrees). Record a note or open "Demo: use a sample note" and pick "Sunita: high BP + headache". Save it. You'll see the upload and processing steps, then the readback. In Chrome the readback is spoken in Hindi.
 2. **ANM and doctor.** The record lands in the ANM's review queue with the matched words highlighted, a confidence bar for each field, and the rule that fired (`ANC-PE`). The ANM can correct a field and send it on. Switch the console to "PHC doctor" to approve the referral. The ASHA gets an SMS, and the record shows up under "Sent to govt systems" as a FHIR-style bundle.
 3. **No signal.** Set the phone network to "No data" and save a visit. It stays on the phone ("भेजना बाकी: 1"). If you tap a danger sign such as bleeding, an SMS alert reaches the ANM straight away, because SMS works without data.
