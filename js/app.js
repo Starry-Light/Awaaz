@@ -544,7 +544,7 @@
     if (S.screen === 'readback' && (e.key === '1' || e.key === '2')) document.querySelector(`[data-act="${e.key === '1' ? 'rb-ok' : 'rb-bad'}"]`)?.click();
   });
   $('#reset').addEventListener('click', () => { if (confirm('Reset the demo data?')) { localStorage.removeItem(KEY); S = fresh(); renderAll(); } });
-  $('#settings').addEventListener('click', () => {
+  $('#settings')?.addEventListener('click', () => {
     const k = prompt('Optional: paste a Groq API key (free tier) to use an LLM for field extraction. It stays in this browser only. Leave empty to use the built-in pattern extractor.', S.groqKey || '');
     if (k !== null) { S.groqKey = k.trim(); save(); toast(S.groqKey ? 'LLM extraction on' : 'Using pattern extraction'); }
   });

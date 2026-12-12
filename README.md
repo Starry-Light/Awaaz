@@ -48,7 +48,7 @@ The page opens with a guided tour that walks you through all of this step by ste
 | `js/data.js` | Synthetic women, ASHA and sample notes. |
 | `tests/engine.test.js` | Checks the extractor and rules on the sample notes. |
 
-In the demo, speech to text uses the browser's built-in speech recognition (Chrome, `hi-IN`). Field extraction is pattern-based by default. If you paste a free Groq API key under "LLM key", an LLM (`llama-3.1-8b-instant`, JSON output only) does the extraction first, with the patterns as a fallback. The key is kept in your browser and never leaves it except to call Groq.
+In the demo, speech to text uses the browser's built-in speech recognition (Chrome, `hi-IN`). Field extraction is pattern-based by default. The code can also call an LLM through Groq's free tier (set `groqKey` in the app state), in which case an LLM (`llama-3.1-8b-instant`, JSON output only) does the extraction first, with the patterns as a fallback. The key is kept in your browser and never leaves it except to call Groq.
 
 ### What changes for the pilot
 
