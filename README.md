@@ -1,5 +1,8 @@
 # Awaaz
 
+**Live demo:** https://starry-light.github.io/Awaaz/ (opens with a guided tour)  
+**Demo video (under 3 min):** [Google Drive](https://drive.google.com/drive/folders/1Saxt55OvaXx9nCjPKIKiJERRCHXkb8Fj?usp=sharing)
+
 Round 1 prototype for Code Relay 5.0 (IIT Bhubaneswar), Web2 track, AI for Bharat, sub-track 02 (Healthcare). Team Phoenix.
 
 ASHA workers usually write every home visit in a paper register and then type it all again into an app at night. Awaaz lets the ASHA record a visit by talking for about 45 seconds. The note waits on the phone until there's signal. A server then turns it into fields, checks them against the antenatal checklist, and reads the record back to her. Anything unclear or risky goes to the ANM, and a doctor has to approve any referral.
