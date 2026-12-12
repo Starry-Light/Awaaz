@@ -35,6 +35,7 @@
   function speak(text) {
     try {
       speechSynthesis.cancel();
+      if (localStorage.getItem('awaaz-mute') === '1') return;
       const u = new SpeechSynthesisUtterance(text); u.lang = 'hi-IN'; u.rate = 0.95;
       const v = speechSynthesis.getVoices().find(v => v.lang === 'hi-IN'); if (v) u.voice = v;
       speechSynthesis.speak(u);
@@ -550,6 +551,10 @@
   });
   window.addEventListener('online', () => pump());
   speechSynthesis?.getVoices();
+  const muteBtn = document.getElementById('mute');
+  const paintMute = () => { const m = localStorage.getItem('awaaz-mute') === '1'; muteBtn.textContent = m ? '🔇 Voice off' : '🔊 Voice on'; muteBtn.classList.toggle('muted', m); };
+  muteBtn.addEventListener('click', () => { const m = localStorage.getItem('awaaz-mute') === '1'; localStorage.setItem('awaaz-mute', m ? '0' : '1'); if (!m) speechSynthesis.cancel(); paintMute(); });
+  paintMute();
 
   window.AW = { get S() { return S; }, renderAll, W, reset() { localStorage.removeItem(KEY); S = fresh(); renderAll(); } };
   renderAll(); pump();
