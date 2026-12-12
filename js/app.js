@@ -381,6 +381,8 @@
       const active = k => (k === 'upload' ? !r : r && r.stage === k && !done(k));
       h += `<div class="ph-body"><div class="pipe">${stages.map(([k, l]) => `<div class="ps ${done(k) ? 'done' : active(k) ? 'act' : ''}"><span class="b"></span>${l}${k === 'upload' && q ? ` <small>attempt ${q.attempts || 1}</small>` : ''}</div>`).join('')}</div>
         <button class="ghost" data-act="home">Go back to list</button></div>`;
+    } else if (sc === 'pick' && (S.notes[S.checking]?.status !== 'needs_pick')) {
+      S.screen = 'home'; S.cur = null; return renderPhone();
     } else if (sc === 'pick') {
       const r = S.notes[S.checking]; const a = W(r.womanId), b = W(r.otherWoman);
       h += phoneHeader('यह किसका नोट है?', true);
